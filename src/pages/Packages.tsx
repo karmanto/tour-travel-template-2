@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom'; // Removed unused Link import
 import SectionHeading from '@/components/common/SectionHeading';
 import TourCard from '@/components/common/TourCard';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, PaginationEllipsis } from '@/components/ui/pagination';
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination'; // Removed unused PaginationEllipsis
 import { mockTours } from '@/data/mockData';
 import FadeIn from '@/components/animations/FadeIn';
 import { Search, MapPin, DollarSign, Clock, Tag } from 'lucide-react';

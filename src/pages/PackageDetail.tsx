@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { mockTours } from '@/data/mockData';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { CalendarIcon, MapPin, Users, Clock, Star, CheckCircle, XCircle } from 'lucide-react';
+import { MapPin, Users, Clock, Star, CheckCircle, XCircle, Tag } from 'lucide-react'; // Added Tag, Removed CalendarIcon
 import { format } from 'date-fns';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';

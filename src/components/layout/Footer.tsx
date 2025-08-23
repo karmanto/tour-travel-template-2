@@ -1,99 +1,110 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Plane, Facebook, Instagram, Twitter, Linkedin, Mail } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { FOOTER_LINKS, SOCIAL_LINKS, COLORS } from '@/lib/constants';
-import FadeIn from '@/components/animations/FadeIn';
+import { FOOTER_LINKS, SOCIAL_LINKS } from '@/lib/constants';
+import { Facebook, Instagram, Twitter, Linkedin, Mail, Phone, MapPin } from 'lucide-react'; // Added MapPin
 
-const Footer: React.FC = () => {
-  const getSocialIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'facebook': return <Facebook className="h-5 w-5" />;
-      case 'instagram': return <Instagram className="h-5 w-5" />;
-      case 'twitter': return <Twitter className="h-5 w-5" />;
-      case 'linkedin': return <Linkedin className="h-5 w-5" />;
-      default: return null;
-    }
-  };
+const SocialIcon: React.FC<{ name: string; icon: string; href: string }> = ({ name, icon, href }) => { // 'name' added here
+  const IconComponent = {
+    facebook: Facebook,
+    instagram: Instagram,
+    twitter: Twitter,
+    linkedin: Linkedin,
+  }[icon];
+
+  if (!IconComponent) return null;
 
   return (
-    <footer className="bg-dark-text text-light-cream py-16 px-4 md:px-8">
-      <div className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
-        {/* About Section */}
-        <FadeIn delay={0.1} className="lg:col-span-2">
-          <Link to="/" className="flex items-center space-x-2 text-light-cream mb-4">
-            <Plane className="h-8 w-8" />
-            <span className="text-3xl font-bold font-display">TRAVESIA</span>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-light-cream hover:text-warm-sand transition-colors duration-300"
+      aria-label={name}
+    >
+      <IconComponent className="h-6 w-6" />
+    </a>
+  );
+};
+
+const Footer: React.FC = () => {
+  return (
+    <footer className="bg-deep-ocean-blue text-light-cream py-16">
+      <div className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        {/* Brand Info */}
+        <div className="col-span-1 lg:col-span-1">
+          <Link to="/" className="text-3xl font-bold text-light-cream font-display mb-4 block">
+            VoyageVista
           </Link>
-          <p className="text-warm-sand/80 text-sm mb-6 max-w-md">
-            Discover the world with us. We offer curated travel experiences that create unforgettable memories.
-            From serene beaches to adventurous mountains, your perfect journey awaits.
+          <p className="text-light-cream/80 leading-relaxed mb-6">
+            Your journey begins here. Discover the world with our expertly curated travel experiences.
           </p>
           <div className="flex space-x-4">
-            {SOCIAL_LINKS.map((social) => (
-              <a
-                key={social.name}
-                href={social.href}
-                aria-label={social.name}
-                className="text-light-cream hover:text-warm-sand transition-colors"
-              >
-                {getSocialIcon(social.icon)}
-              </a>
+            {SOCIAL_LINKS.map((link) => (
+              <SocialIcon key={link.name} {...link} />
             ))}
           </div>
-        </FadeIn>
+        </div>
 
-        {/* Navigation Links */}
-        {Object.entries(FOOTER_LINKS).map(([category, links], index) => (
-          <FadeIn key={category} delay={0.2 + index * 0.1} className="flex flex-col">
-            <h4 className="text-xl font-semibold mb-6 text-warm-sand font-display">
-              {category.charAt(0).toUpperCase() + category.slice(1)}
-            </h4>
-            <ul className="space-y-3">
-              {links.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    to={link.href}
-                    className="text-warm-sand/80 hover:text-light-cream transition-colors text-base"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </FadeIn>
-        ))}
+        {/* Resources */}
+        <div>
+          <h3 className="text-xl font-semibold text-warm-sand mb-6 font-display">Resources</h3>
+          <ul className="space-y-3">
+            {FOOTER_LINKS.resources.map((link) => (
+              <li key={link.name}>
+                <Link
+                  to={link.href}
+                  className="text-light-cream/80 hover:text-warm-sand transition-colors duration-300"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {/* Newsletter */}
-        <FadeIn delay={0.5} className="flex flex-col">
-          <h4 className="text-xl font-semibold mb-6 text-warm-sand font-display">Newsletter</h4>
-          <p className="text-warm-sand/80 text-sm mb-4">
-            Subscribe to our newsletter for the latest updates and exclusive offers.
-          </p>
-          <form className="flex flex-col gap-4">
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-warm-sand" />
-              <Input
-                type="email"
-                placeholder="Your email"
-                className="pl-10 bg-dark-text border-warm-sand/30 text-light-cream placeholder:text-warm-sand/60 focus:border-deep-ocean-blue focus:ring-deep-ocean-blue rounded-lg"
-                aria-label="Email for newsletter"
-              />
-            </div>
-            <Button
-              type="submit"
-              className="w-full bg-deep-ocean-blue text-light-cream hover:bg-deep-ocean-blue/90 transition-colors rounded-lg"
-            >
-              Subscribe
-            </Button>
-          </form>
-        </FadeIn>
+        {/* Information */}
+        <div>
+          <h3 className="text-xl font-semibold text-warm-sand mb-6 font-display">Information</h3>
+          <ul className="space-y-3">
+            {FOOTER_LINKS.information.map((link) => (
+              <li key={link.name}>
+                <Link
+                  to={link.href}
+                  className="text-light-cream/80 hover:text-warm-sand transition-colors duration-300"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact */}
+        <div>
+          <h3 className="text-xl font-semibold text-warm-sand mb-6 font-display">Contact Us</h3>
+          <ul className="space-y-3 text-light-cream/80">
+            <li className="flex items-center">
+              <Mail className="h-5 w-5 mr-3 text-warm-sand" />
+              <a href="mailto:info@voyagevista.com" className="hover:text-warm-sand transition-colors duration-300">
+                info@voyagevista.com
+              </a>
+            </li>
+            <li className="flex items-center">
+              <Phone className="h-5 w-5 mr-3 text-warm-sand" />
+              <a href="tel:+1234567890" className="hover:text-warm-sand transition-colors duration-300">
+                +1 (234) 567-890
+              </a>
+            </li>
+            <li className="flex items-start">
+              <MapPin className="h-5 w-5 mr-3 text-warm-sand mt-1" />
+              <span>123 Adventure Ave, Wanderlust City, WC 98765</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div className="container border-t border-warm-sand/20 mt-16 pt-8 text-center text-warm-sand/60 text-sm">
-        <p>&copy; {new Date().getFullYear()} TRAVESIA. All rights reserved.</p>
-        <p className="mt-2">Powered by Bolt.new</p>
+      <div className="container border-t border-light-cream/20 mt-12 pt-8 text-center text-light-cream/60 text-sm">
+        <p>&copy; {new Date().getFullYear()} VoyageVista. All rights reserved.</p>
       </div>
     </footer>
   );

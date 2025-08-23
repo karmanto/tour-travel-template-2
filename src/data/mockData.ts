@@ -264,21 +264,24 @@ export const mockTestimonials = [
   {
     id: 't1',
     name: 'Sarah Johnson',
-    photo: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Adventure Seeker', // Added title
+    avatar: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2', // Renamed photo to avatar
     rating: 5,
     quote: 'An unforgettable journey! The team handled every detail perfectly. Highly recommend for anyone looking for a seamless travel experience.',
   },
   {
     id: 't2',
     name: 'Michael Chen',
-    photo: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Explorer', // Added title
+    avatar: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2', // Renamed photo to avatar
     rating: 5,
     quote: 'The Amazon to Andes tour was breathtaking. Our guide was knowledgeable, and the accommodations were superb. Truly a trip of a lifetime!',
   },
   {
     id: 't3',
     name: 'Emily White',
-    photo: 'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    title: 'Travel Enthusiast', // Added title
+    avatar: 'https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2', // Renamed photo to avatar
     rating: 4,
     quote: 'Venice was magical! The itinerary was well-planned, though a bit fast-paced for my liking. Still, an amazing experience overall.',
   },

@@ -1,49 +1,38 @@
 import React from 'react';
 import SectionHeading from '@/components/common/SectionHeading';
+import DestinationCard from '@/components/common/DestinationCard';
 import { mockDestinations } from '@/data/mockData';
-import { Link } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { AspectRatio } from '@/components/ui/aspect-ratio';
-import { MapPin, Globe } from 'lucide-react';
 import FadeIn from '@/components/animations/FadeIn';
+import { Globe } from 'lucide-react'; // Removed unused MapPin
 
 const Destinations: React.FC = () => {
   return (
     <div className="bg-light-cream py-20">
       <div className="container">
         <SectionHeading
-          title="Explore Our Destinations"
-          subtitle="Discover breathtaking places around the globe, each offering unique experiences."
+          title="Explore Our Top Destinations"
+          subtitle="Discover breathtaking places and plan your next unforgettable journey with VoyageVista."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {mockDestinations.map((destination, index) => (
-            <FadeIn key={destination.id} delay={0.1 + index * 0.05}>
-              <Link to={`/destinations/${destination.id}`} className="block group h-full">
-                <Card className="overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full border-warm-sand/30 bg-light-cream">
-                  <CardHeader className="p-0 relative">
-                    <AspectRatio ratio={4 / 3}>
-                      <img
-                        src={destination.image}
-                        alt={destination.alt}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </AspectRatio>
-                  </CardHeader>
-                  <CardContent className="p-6 flex-grow text-center">
-                    <CardTitle className="text-2xl font-bold text-dark-text mb-2 font-display group-hover:text-deep-ocean-blue transition-colors">
-                      {destination.name}
-                    </CardTitle>
-                    <p className="flex items-center justify-center text-warm-sand/80 text-sm">
-                      <Globe className="h-4 w-4 mr-2 text-warm-sand" /> {destination.stat}
-                    </p>
-                  </CardContent>
-                </Card>
-              </Link>
-            </FadeIn>
+            <DestinationCard key={destination.id} destination={destination} delay={0.1 + index * 0.05} />
           ))}
         </div>
+
+        <FadeIn delay={0.5} className="text-center mt-16">
+          <p className="text-dark-text/70 text-xl mb-6">
+            Can't find your dream destination? We offer custom tour planning!
+          </p>
+          <a
+            href="/contact"
+            className="inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-lg shadow-lg
+                       bg-deep-ocean-blue text-light-cream hover:bg-deep-ocean-blue/90 transition-all duration-300"
+          >
+            <Globe className="h-6 w-6 mr-3" />
+            Plan a Custom Trip
+          </a>
+        </FadeIn>
       </div>
     </div>
   );

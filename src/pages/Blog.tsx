@@ -3,7 +3,7 @@ import SectionHeading from '@/components/common/SectionHeading';
 import BlogCard from '@/components/common/BlogCard';
 import { mockBlogPosts } from '@/data/mockData';
 import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+// import { Button } from '@/components/ui/button'; // Removed unused Button import
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 import FadeIn from '@/components/animations/FadeIn';
 import { Search } from 'lucide-react';

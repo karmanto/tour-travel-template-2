@@ -40,6 +40,7 @@ PaginationItem.displayName = 'PaginationItem';
 
 type PaginationLinkProps = {
   isActive?: boolean;
+  disabled?: boolean; // Added disabled prop
 } & Pick<ButtonProps, 'size'> &
   React.ComponentProps<'a'>;
 
@@ -47,20 +48,35 @@ const PaginationLink = ({
   className,
   isActive,
   size = 'icon',
+  disabled, // Destructure disabled prop
+  onClick, // Destructure onClick to handle it
   ...props
-}: PaginationLinkProps) => (
-  <a
-    aria-current={isActive ? 'page' : undefined}
-    className={cn(
-      buttonVariants({
-        variant: isActive ? 'outline' : 'ghost',
-        size,
-      }),
-      className
-    )}
-    {...props}
-  />
-);
+}: PaginationLinkProps) => {
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (disabled) {
+      e.preventDefault();
+      return;
+    }
+    onClick?.(e);
+  };
+
+  return (
+    <a
+      aria-current={isActive ? 'page' : undefined}
+      aria-disabled={disabled} // Add aria-disabled for accessibility
+      className={cn(
+        buttonVariants({
+          variant: isActive ? 'outline' : 'ghost',
+          size,
+        }),
+        className,
+        disabled && 'pointer-events-none opacity-50 cursor-not-allowed' // Apply disabled styles
+      )}
+      onClick={handleClick} // Use the custom handleClick
+      {...props}
+    />
+  );
+};
 PaginationLink.displayName = 'PaginationLink';
 
 const PaginationPrevious = ({
