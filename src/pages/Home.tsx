@@ -34,7 +34,7 @@ const Home: React.FC = () => {
             <Button className="bg-deep-ocean-blue text-light-cream hover:bg-deep-ocean-blue/90 px-8 py-6 text-lg rounded-lg shadow-lg transition-all duration-300">
               Book Your Travel
             </Button>
-            <Button variant="outline" className="border-light-cream text-light-cream hover:bg-light-cream/20 px-8 py-6 text-lg rounded-lg shadow-lg transition-all duration-300">
+            <Button variant="outline" className="border-light-cream text-gray-500 hover:bg-light-cream/20 px-8 py-6 text-lg rounded-lg shadow-lg transition-all duration-300">
               Explore Tours
             </Button>
           </FadeIn>
